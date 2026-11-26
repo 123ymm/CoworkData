@@ -31,6 +31,7 @@ public class SessionRecordDto {
     private int failureCounter;
     private Map<String, Object> config;
     private String workspace;
+    private String bashReviewMode;
     /** 地端 cowork 上次上传到的进度索引 */
     private int lastUploadIndex;
     /** 软删时间；null 表示未删除 */

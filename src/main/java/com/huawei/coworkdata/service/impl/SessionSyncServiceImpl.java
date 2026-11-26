@@ -125,6 +125,7 @@ public class SessionSyncServiceImpl implements SessionSyncService {
                 request.getFailureCounter(),
                 request.getConfigJson(),
                 request.getWorkspace(),
+                request.getBashReviewMode(),
                 request.getCreatedAt());
 
         uploadDaily.recordIfChanged("sessions", sessionId, sessionId, before);

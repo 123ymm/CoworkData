@@ -54,6 +54,21 @@ class UploadTrackingTest {
         sync.incrementalUpload(sid, request);
         verify(daily, never()).record(anyString());
     }
+    @Test void reviewModeIsSavedOnEmptyUploadAndMissingValueDoesNotOverwrite() throws Exception {
+        jdbc.update("DELETE FROM sessions WHERE id=?", sid);
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/sessions/" + sid + "/upload")
+                .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .content("{\"uploadIndex\":0,\"events\":[],\"bashReviewMode\":\"manual\"}"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+        assertEquals("manual", state.getSessionRecord(sid).getBashReviewMode());
+        SessionIncrementalUploadRequest request = new SessionIncrementalUploadRequest();
+        request.setUploadIndex(0);
+        request.setBashReviewMode("strict-auto");
+        sync.incrementalUpload(sid, request);
+        assertEquals("strict-auto", state.getSessionRecord(sid).getBashReviewMode());
+        sync.incrementalUpload(sid, new SessionIncrementalUploadRequest());
+        assertEquals("strict-auto", state.getSessionRecord(sid).getBashReviewMode());
+    }
     @Test void firstEmptyEnsureIsStillANewSession() {
         jdbc.update("DELETE FROM sessions WHERE id=?", sid);
         sync.incrementalUpload(sid, new SessionIncrementalUploadRequest());

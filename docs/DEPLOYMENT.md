@@ -53,6 +53,7 @@ nohup java -jar cowork-data.jar >> cowork-data.log 2>&1 &
 | 文件 | 执行方式 | 作用 |
 |---|---|---|
 | `src/main/resources/schema.sql` | 打包进 JAR，默认随启动执行 | 创建当前业务表、汇总表和索引 |
+| `src/main/resources/db/migration/V9__session_bash_review_mode.sql` | 手动执行，发布新版本前 | 为存量 sessions 表添加可空审核模式列 |
 | `docs/migrations/20261019-session-upload-daily.sql` | 手动执行 | 存量库补上传日汇总表，不回填 |
 | `docs/migrations/20261019-backfill-legacy-upload-date.sql` | 手动执行全文 | 冻结历史基线并归档到 `2026-10-18` |
 

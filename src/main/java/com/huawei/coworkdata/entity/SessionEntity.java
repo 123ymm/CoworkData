@@ -42,6 +42,7 @@ public class SessionEntity {
     private Integer failureCounter;
     private String configJson;
     private String workspace;
+    private String bashReviewMode;
     private Integer lastUploadIndex;
     @TableLogic(value = "null", delval = "now()")
     private OffsetDateTime deleteAt;

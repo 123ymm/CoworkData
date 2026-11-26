@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS sessions (
     failure_counter INTEGER      NOT NULL DEFAULT 0,
     config_json         TEXT         NOT NULL DEFAULT '{}',
     workspace           TEXT,
+    bash_review_mode    VARCHAR(16),
     last_upload_index   INTEGER      NOT NULL DEFAULT 0,
     delete_at           TIMESTAMPTZ,
     created_at          TIMESTAMPTZ  NOT NULL DEFAULT NOW(),

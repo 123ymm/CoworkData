@@ -54,7 +54,7 @@ public interface PostgresStateStoreService {
                                    String title, String status, String rootAgentId,
                                    String llmProvider, String llmModel,
                                    Long tokenBudget, Integer failureCounter,
-                                   String configJson, String workspace,
+                                   String configJson, String workspace, String bashReviewMode,
                                    java.time.OffsetDateTime createdAt);
 
     void deleteSession(String sessionId);

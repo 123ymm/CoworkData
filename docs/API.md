@@ -305,6 +305,7 @@ curl -X DELETE http://localhost:8080/api/sessions/ses_abc123
 - `userPrompt` / `goal` / `llmProvider` / `llmModel`：补全 `ensureSessionForUpload` 空壳投影（仅覆盖云端空值）
 - `title`：用户手动标题；地端非空则覆盖云端（允许改名后再同步）
 - `configJson`：地端完整 `config_json`；与云端 merge（地上游同键覆盖）
+- `bashReviewMode`：会话当前审核模式，非空时更新 `sessions.bash_review_mode`；省略时保留原值，未知值为 null。空事件上传同样支持更新。
 - `uploadIndex`：新水位；省略则为「旧水位 + 新写入事件数」
 - 事件按 `id` 幂等；`uploadIndex < 当前水位` → **409**
 - 新写入事件的投影失败会回滚整批（含 append），水位不前进，便于地端重试重放

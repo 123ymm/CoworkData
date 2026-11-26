@@ -408,7 +408,7 @@ public class PostgresStateStoreServiceImpl implements PostgresStateStoreService 
                                           String title, String status, String rootAgentId,
                                           String llmProvider, String llmModel,
                                           Long tokenBudget, Integer failureCounter,
-                                          String configJson, String workspace,
+                                          String configJson, String workspace, String bashReviewMode,
                                           OffsetDateTime createdAt) {
         SessionEntity existing = sessionMapper.selectById(sessionId);
         if (existing == null) {
@@ -464,6 +464,10 @@ public class PostgresStateStoreServiceImpl implements PostgresStateStoreService 
         if (!isBlank(workspace) && !workspace.trim().equals(
                 existing.getWorkspace() != null ? existing.getWorkspace() : "")) {
             update.setWorkspace(workspace.trim());
+            any = true;
+        }
+        if (!isBlank(bashReviewMode) && !bashReviewMode.trim().equals(existing.getBashReviewMode())) {
+            update.setBashReviewMode(bashReviewMode.trim());
             any = true;
         }
         if (createdAt != null && (existing.getCreatedAt() == null
@@ -532,6 +536,7 @@ public class PostgresStateStoreServiceImpl implements PostgresStateStoreService 
         dto.setFailureCounter(row.getFailureCounter() != null ? row.getFailureCounter() : 0);
         dto.setConfig(JsonUtils.parseMap(row.getConfigJson()));
         dto.setWorkspace(row.getWorkspace());
+        dto.setBashReviewMode(row.getBashReviewMode());
         dto.setLastUploadIndex(row.getLastUploadIndex() != null ? row.getLastUploadIndex() : 0);
         dto.setDeleteAt(row.getDeleteAt());
         dto.setCreatedAt(row.getCreatedAt());
